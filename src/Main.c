@@ -117,18 +117,18 @@ int main()
 
     Texture2D background_color = LoadTexture("resources/world.png");
 
-    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_MOVING]           = AddSprite(&game, "resources/seagull.png", 10.0f, 10.0f, 4);
-    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_SITTING]          = AddSprite(&game, "resources/seagull.png", 10.0f, 10.0f, 4);
-    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_MOVING_FILLED]    = AddSprite(&game, "resources/seagull_filled.png", 10.0f, 10.0f, 4);
-    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_SITTING_FILLED]   = AddSprite(&game, "resources/seagull_filled.png", 10.0f, 10.0f, 4);
+    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_MOVING]           = AddSprite(&game, "resources/seagull.png", 5.0f, 5.0f, 4);
+    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_SITTING]          = AddSprite(&game, "resources/seagull.png", 5.0f, 10.0f, 4);
+    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_MOVING_FILLED]    = AddSprite(&game, "resources/seagull_filled.png", 5.0f, 5.0f, 4);
+    game.thing_sprite_map[THING_TYPE_SEAGULL][THING_STATE_SITTING_FILLED]   = AddSprite(&game, "resources/seagull_filled.png", 5.0f, 10.0f, 4);
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_MOVING]         = AddSprite(&game, "resources/porcupine.png", 10.0f, 10.0f, 2);
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_SITTING]        = AddSprite(&game, "resources/porcupine_sit.png", 10.0f, 10.0f, 2);
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_MOVING_FILLED]  = AddSprite(&game, "resources/porcupine_filled.png", 10.0f, 10.0f, 2);
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_SITTING_FILLED] = AddSprite(&game, "resources/porcupine_sit_filled.png", 10.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING]             = AddSprite(&game, "resources/whale.png", 10.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING]            = AddSprite(&game, "resources/whale.png", 10.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING_FILLED]      = AddSprite(&game, "resources/whale_filled.png", 10.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING_FILLED]     = AddSprite(&game, "resources/whale_filled.png", 10.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING]             = AddSprite(&game, "resources/whale.png", 12.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING]            = AddSprite(&game, "resources/whale.png", 12.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING_FILLED]      = AddSprite(&game, "resources/whale_filled.png", 12.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING_FILLED]     = AddSprite(&game, "resources/whale_filled.png", 12.0f, 10.0f, 2);
 
     int seagull_1 = AddThing(&game, THING_TYPE_SEAGULL);
     int seagull_2 = AddThing(&game, THING_TYPE_SEAGULL);
@@ -283,18 +283,18 @@ void UpdatePorcupine(const game_t* game, thing_t* thing, float dt)
 
     thing->position.x += dt * 300.0;
 
-    if ( thing->position.x > game->width )
+    if ( thing->position.x > game->width/2 )
         thing->position.x = 0.0f;
 }
 
 void UpdateWhale(const game_t* game, thing_t* thing, float dt)
 {
-    if ( game->frame_count % 5 == 0 )
+    if ( game->frame_count % 12 == 0 )
         thing->current_frame++;
 
     thing->position.x -= dt * 300.0;
 
-    if ( thing->position.x < 0 )
+    if ( thing->position.x < game->width/3 )
         thing->position.x = game->width;
 }
 

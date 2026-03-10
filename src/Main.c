@@ -88,6 +88,7 @@ void RemoveThing(game_t* game, int thing_id);
 void UnloadGame(game_t* game);
 void DrawThings(game_t* game);
 void UpdateThings(game_t* game, float dt);
+void Rectangles(sprite_t sprite, int frame, Vector2 position, Rectangle* sprite_rectangle, Rectangle* screen_rectangle);
 
 void UpdateSeagull(const game_t* game, thing_t* thing, float dt);
 void UpdatePorcupine(const game_t* game, thing_t* thing, float dt);
@@ -125,10 +126,10 @@ int main()
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_SITTING]        = AddSprite(&game, "resources/porcupine_sit.png", 10.0f, 10.0f, 2);
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_MOVING_FILLED]  = AddSprite(&game, "resources/porcupine_filled.png", 10.0f, 10.0f, 2);
     game.thing_sprite_map[THING_TYPE_PORCUPINE][THING_STATE_SITTING_FILLED] = AddSprite(&game, "resources/porcupine_sit_filled.png", 10.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING]             = AddSprite(&game, "resources/whale.png", 12.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING]            = AddSprite(&game, "resources/whale.png", 12.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING_FILLED]      = AddSprite(&game, "resources/whale_filled.png", 12.0f, 10.0f, 2);
-    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING_FILLED]     = AddSprite(&game, "resources/whale_filled.png", 12.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING]             = AddSprite(&game, "resources/whale.png", 10.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING]            = AddSprite(&game, "resources/whale.png", 10.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_MOVING_FILLED]      = AddSprite(&game, "resources/whale_filled.png", 10.0f, 10.0f, 2);
+    game.thing_sprite_map[THING_TYPE_WHALE][THING_STATE_SITTING_FILLED]     = AddSprite(&game, "resources/whale_filled.png", 10.0f, 10.0f, 2);
 
     int seagull_1 = AddThing(&game, THING_TYPE_SEAGULL);
     int seagull_2 = AddThing(&game, THING_TYPE_SEAGULL);
@@ -255,9 +256,12 @@ void UpdateThings(game_t* game, float dt)
             UpdateWhale(game, thing, dt);
             break;
         }
-        Rectangle things_area = {thing->position.x, thing->position.y, 250.0f, 200.0f};
+        Rectangle sprite_rectangle;
+        Rectangle screen_rectangle;
+        const int sprite_id = game->thing_sprite_map[thing->type][thing->state];
+        Rectangles(game->sprites[sprite_id], 0, thing->position, &sprite_rectangle, &screen_rectangle);
         Vector2 mouse_position = GetMousePosition();
-        bool MouseOnThing = CheckCollisionPointRec(mouse_position, things_area);
+        bool MouseOnThing = CheckCollisionPointRec(mouse_position, screen_rectangle);
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && MouseOnThing)
         {
             thing->state = THING_STATE_MOVING_FILLED;
@@ -309,18 +313,23 @@ void UnloadGame(game_t* game)
 // {
     
 // }
+void Rectangles(sprite_t sprite, int frame, Vector2 position, Rectangle* sprite_rectangle, Rectangle* screen_rectangle)
+{
+    *sprite_rectangle = (Rectangle){0.0f, 0.0f, (float)sprite.texture.width/sprite.n_frames, (float)sprite.texture.height};
+    sprite_rectangle->x = (float)frame*(float)sprite.texture.width/sprite.n_frames;
+
+    *screen_rectangle = *sprite_rectangle;
+    screen_rectangle->x = position.x;
+    screen_rectangle->y = position.y;
+    screen_rectangle->width *= sprite.scale_x;
+    screen_rectangle->height *= sprite.scale_y;
+}
 void DrawSprite(sprite_t sprite, int frame, Vector2 position)
 {
     frame = frame % sprite.n_frames;
-    Rectangle sprite_rectangle = {0.0f, 0.0f, (float)sprite.texture.width/sprite.n_frames, (float)sprite.texture.height};
-    sprite_rectangle.x = (float)frame*(float)sprite.texture.width/sprite.n_frames;
-
-    Rectangle screen_rectangle = sprite_rectangle;
-    screen_rectangle.x = position.x;
-    screen_rectangle.y = position.y;
-    screen_rectangle.width *= sprite.scale_x;
-    screen_rectangle.height *= sprite.scale_y;
-
+    Rectangle sprite_rectangle;
+    Rectangle screen_rectangle;
+    Rectangles(sprite, frame, position, &sprite_rectangle, &screen_rectangle);
     DrawTexturePro(sprite.texture, sprite_rectangle, screen_rectangle, (Vector2){0.0f, 0.0f}, 0.0f, WHITE);
 }
 
